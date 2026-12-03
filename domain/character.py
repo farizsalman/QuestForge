@@ -24,6 +24,9 @@ class Character:
         self._health = max(0, self._health - amount)
 
     def heal(self, amount: int)-> None:
+        if amount < 0 :
+            print("Heal cannot be negative")
+            return
         self._health = min(self.__max_health, self._health +  amount)
 
     def attack(self, target : "Character") -> None:
