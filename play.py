@@ -49,3 +49,6 @@ if __name__ =="__main__":
     print(hero.health)
 
     hero.heal(-10)
+    print(goblin.describe())
+    goblin.heal(50)
+    print(goblin.describe())
