@@ -15,6 +15,18 @@ class Warrior(Character):
 class Mage(Character):
     def __init__(self, name):
         super().__init__(name, health = 80, attack_power = 10)
+        self.mana = 50
+
+
+    def special_ability(self, target:Character) -> None:
+        cost = 20
+        if self.mana < cost :
+            print("Not enough mana to cast Fireball")
+            return
+        self.mana -= cost
+        damage = int(self.attack_power * 3)
+        target.take_damage(damage)
+        print(f"{self.name} casts Fireball on {target.name} for {damage} damage")
 
 
 
