@@ -52,14 +52,26 @@ class Cleric(Character):
 
     def special_ability(self, target : Character) -> None:
         cost = 15
-        if target.is_alive == True :
-            if self.healing_power < cost :
-                print("Not enough Healing power!")
-                return
-            self.healing_power -= cost
-            target.heal(30)
-            print(f"{self.name} Healed {target.name} with 30 Healing power!!")
+        healing_amount = 30
+
+        if not target.is_alive:
+            print(f"{target.name} is DEAD! {self.name} cannot revive {target.name}")
             return
-        print(f"{target.name} is DEAD!!. {self.name} cannot revive {target.name}")
+
+        if self.healing_power < cost :
+            print("Not enough Healing power!")
+            return
+
+        
+        previous_health = target.health
+        target.heal(healing_amount)
+        actual_heal = target.health - previous_health
+
+        if actual_heal == 0:
+            print(f"{target.name} is already at full health")
+            return
+
+        self.healing_power -= cost
+        print(f"{self.name} Healed {target.name} with {actual_heal} HP!!")
 
     
