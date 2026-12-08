@@ -1,4 +1,5 @@
 from domain.character import Character
+from domain.classes import Warrior, Mage, Cleric, Rogue
 
 if __name__ =="__main__":
     hero = Character("Aria", 100, 15)
@@ -52,3 +53,19 @@ if __name__ =="__main__":
     print(goblin.describe())
     goblin.heal(50)
     print(goblin.describe())
+
+
+    # level 3 test
+    warrior = Warrior("Bram")
+    mage = Mage("Sylla")
+    rogue = Rogue("Dobi")
+    cleric = Cleric("Healer")
+
+    warrior.special_ability(mage)
+    print(mage.describe())
+    mage.special_ability(rogue)
+    rogue.special_ability(cleric)
+    warrior.special_ability(mage)
+    print(mage.describe())
+    cleric.special_ability(mage)
+    print(cleric.describe())
