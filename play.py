@@ -56,6 +56,7 @@ if __name__ =="__main__":
 
 
     # level 3 test
+    print("hello")
     warrior = Warrior("Bram")
     mage = Mage("Sylla")
     rogue = Rogue("Dobi")
@@ -66,6 +67,8 @@ if __name__ =="__main__":
     mage.special_ability(rogue)
     rogue.special_ability(cleric)
     warrior.special_ability(mage)
+    warrior.special_ability(mage)
     print(mage.describe())
     cleric.special_ability(mage)
+    cleric.special_ability(warrior)
     print(cleric.describe())
