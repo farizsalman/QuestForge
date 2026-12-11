@@ -1,6 +1,6 @@
 from domain.character import Character
 from domain.classes import Warrior, Mage, Cleric, Rogue
-from domain.battle import run_special_round
+from domain.battle import run_special_round, total_party_damage
 
 if __name__ =="__main__":
     # hero = Character("Aria", 100, 15)
@@ -76,9 +76,12 @@ if __name__ =="__main__":
 
 
     # Level 4 test
-    party = [Warrior("bram"), Mage("Sylla"), Rogue("Dobi"), Cleric("Healer")]
+    party = [Warrior("Bram"), Mage("Sylla"), Rogue("Dobi"), Cleric("Healer")]
     dummy = Warrior("Training dummy")
 
     for member in party:
         run_special_round(member,dummy)
         print(f"Dummy HP {dummy.health}")
+
+    print("Hello")
+    total_party_damage(party,dummy)
