@@ -85,3 +85,6 @@ if __name__ =="__main__":
 
     print("Hello")
     total_party_damage(party,dummy)
+
+    # Level 5 test
+    #test = Character("test",10,1)

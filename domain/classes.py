@@ -62,7 +62,6 @@ class Cleric(Character):
             print("Not enough Healing power!")
             return
 
-        
         previous_health = target.health
         target.heal(healing_amount)
         actual_heal = target.health - previous_health
